@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tongxin.smartmall.mapper.productMapper.ProductMapper">
+
+    <!-- 定义ResultMap：映射到Product实体 -->
+    <resultMap id="ProductResultMap" type="com.tongxin.smartmall.domain.entity.Product">
+        <!-- Product自身字段映射 -->
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="spu_code" property="spuCode"/>
+        <result column="description" property="description"/>
+        <result column="price" property="price"/>
+        <result column="original_price" property="originalPrice"/>
+        <result column="stock" property="stock"/>
+        <result column="brand" property="brand"/>
+        <result column="main_image" property="mainImage"/>
+        <result column="images" property="images"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+
+        <!-- 关联ProductCategories对象：映射分类名称到category.name -->
+        <association property="category" javaType="com.tongxin.smartmall.domain.entity.ProductCategories">
+            <result column="category_name" property="name"/> <!-- c.name 别名映射到category.name -->
+            <!-- 如需其他分类字段（如id），可添加：<result column="category_id" property="id"/> -->
+        </association>
+    </resultMap>
+
+    <!-- 通用查询列（仅商品表） -->
+    <sql id="Base_Column_List">
+        id, name, spu_code, description, price, original_price, stock, category_id, brand, main_image, images, status, create_time, update_time
+    </sql>
+
+    <!-- 通用查询列（商品+分类名称） -->
+    <sql id="Product_Column_List">
+        p.id, p.name, p.spu_code, p.description, p.price, p.original_price,
+        p.brand, p.main_image, p.images, p.status, p.create_time,
+        c.id as category_id, c.name as category_name <!-- 分类ID+名称 -->
+    </sql>
+
+    <!-- 分页查询指定分类+状态的商品 -->
+    <select id="selectPageByCategoryIdAndStatus" resultMap="ProductResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM product
+        WHERE category_id = #{categoryId} AND status = #{status}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 分页查询指定分类的所有商品 -->
+    <select id="selectPageByCategoryId" resultMap="ProductResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM product
+        WHERE category_id = #{categoryId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 通用商品分页查询基于Wrapper -->
+    <select id="selectProductPage" resultMap="ProductResultMap">
+        SELECT <include refid="Product_Column_List"/>
+        FROM product p
+        LEFT JOIN product_categories c ON p.category_id = c.id
+        ${ew.customSqlSegment}
+    </select>
+
+    <!-- 指定分类商品分页查询基于Wrapper -->
+    <select id="selectProductPageByCategoryNameWithWrapper" resultMap="ProductResultMap">
+        SELECT <include refid="Product_Column_List"/>
+        FROM product p
+        LEFT JOIN product_categories c ON p.category_id = c.id
+        WHERE c.name = #{categoryName}
+        ${ew.customSqlSegment}
+    </select>
+
+    <!-- 通用商品分页查询无Wrapper，纯参数 -->
+    <select id="selectProductPageWithCondition" resultMap="ProductResultMap">
+        SELECT p.id, p.name, p.spu_code, p.description, p.price, p.original_price,
+        p.brand, p.main_image, p.images, p.status, p.create_time,
+        c.id as category_id, c.name AS category_name
+        FROM product p
+        LEFT JOIN product_categories c ON p.category_id = c.id
+        WHERE p.status = 1
+        <!-- 名称模糊查询 -->
+        <if test="name != null and name != ''">
+            AND p.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <!-- 描述模糊查询 -->
+        <if test="description != null and description != ''">
+            AND p.description LIKE CONCAT('%', #{description}, '%')
+        </if>
+        <!-- 价格区间/±20% 逻辑 -->
+        <choose>
+            <!-- 传了minPrice/maxPrice：按区间查 -->
+            <when test="(minPrice != null or maxPrice != null)">
+                <if test="minPrice != null and minPrice > 0">
+                    AND p.price >= #{minPrice}
+                </if>
+                <if test="maxPrice != null and maxPrice > 0">
+                    AND p.price &lt;= #{maxPrice}
+                </if>
+            </when>
+            <!-- 只传了price：按±20%查 -->
+            <when test="price != null and price > 0">
+                AND p.price >= #{price} * 0.8
+                AND p.price &lt;= #{price} * 1.2
+            </when>
+        </choose>
+        <!-- 品牌模糊查询 -->
+        <if test="brand != null and brand != ''">
+            AND p.brand LIKE CONCAT('%', #{brand}, '%')
+        </if>
+        <!-- 分类名称精准匹配 -->
+        <if test="categoryName != null and categoryName != ''">
+            AND c.name = #{categoryName}
+        </if>
+        ORDER BY p.create_time DESC
+    </select>
+
+    <!-- 指定分类商品分页查询无Wrapper -->
+    <select id="selectProductPageByCategoryName" resultMap="ProductResultMap">
+        SELECT p.* FROM product p
+        LEFT JOIN product_categories c ON p.category_id = c.id
+        WHERE p.status = 1
+        AND c.name = #{categoryName} <!-- 强制分类匹配 -->
+        <!-- 名称模糊查询 -->
+        <if test="name != null and name != ''">
+            AND p.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        <!-- 描述模糊查询 -->
+        <if test="description != null and description != ''">
+            AND p.description LIKE CONCAT('%', #{description}, '%')
+        </if>
+        <!-- 价格逻辑 -->
+        <choose>
+            <when test="(minPrice != null or maxPrice != null)">
+                <if test="minPrice != null and minPrice > 0">
+                    AND p.price >= #{minPrice}
+                </if>
+                <if test="maxPrice != null and maxPrice > 0">
+                    AND p.price &lt;= #{maxPrice}
+                </if>
+            </when>
+            <when test="price != null and price > 0">
+                AND p.price >= #{price} * 0.8
+                AND p.price &lt;= #{price} * 1.2
+            </when>
+        </choose>
+        <!-- 品牌模糊查询 -->
+        <if test="brand != null and brand != ''">
+            AND p.brand LIKE CONCAT('%', #{brand}, '%')
+        </if>
+        ORDER BY p.create_time DESC
+    </select>
+
+    <!-- 分页查询用户有权限管理的商品（基于product_management） -->
+    <select id="selectManageableProductPage" resultMap="ProductResultMap">
+        SELECT
+            p.id, p.name, p.spu_code, p.description, p.price, p.original_price,
+            p.stock, p.brand, p.main_image, p.images, p.status, p.create_time, p.update_time,
+            c.id as category_id, c.name as category_name
+        FROM product p
+        INNER JOIN product_management pm
+            ON pm.product_id = p.id
+            AND pm.user_id = #{userId}
+            AND pm.status = 1
+        LEFT JOIN product_categories c ON p.category_id = c.id
+        ORDER BY p.update_time DESC
+    </select>
+
+    <!-- SRCH: FULLTEXT 或 LIKE 搜索 -->
+    <select id="selectSearchProductPage" resultMap="ProductResultMap">
+        SELECT p.id, p.name, p.spu_code, p.description, p.price, p.original_price,
+        p.brand, p.main_image, p.images, p.status, p.create_time, p.sales_volume,
+        c.id as category_id, c.name AS category_name
+        <if test="useFulltext and keyword != null and keyword != ''">
+            , MATCH(p.name) AGAINST(#{keyword} IN NATURAL LANGUAGE MODE) AS relevance
+        </if>
+        FROM product p
+        LEFT JOIN product_categories c ON p.category_id = c.id
+        WHERE p.status = 1
+        <if test="keyword != null and keyword != ''">
+            <choose>
+                <when test="useFulltext">
+                    AND MATCH(p.name) AGAINST(#{keyword} IN NATURAL LANGUAGE MODE)
+                </when>
+                <otherwise>
+                    AND p.name LIKE CONCAT('%', #{keyword}, '%')
+                </otherwise>
+            </choose>
+        </if>
+        <if test="categoryId != null">
+            AND p.category_id = #{categoryId}
+        </if>
+        <if test="brand != null and brand != ''">
+            AND p.brand LIKE CONCAT('%', #{brand}, '%')
+        </if>
+        <if test="minPrice != null">
+            AND p.price &gt;= #{minPrice}
+        </if>
+        <if test="maxPrice != null">
+            AND p.price &lt;= #{maxPrice}
+        </if>
+        <choose>
+            <when test="sortBy == 'price_asc'">ORDER BY p.price ASC</when>
+            <when test="sortBy == 'price_desc'">ORDER BY p.price DESC</when>
+            <when test="sortBy == 'sales'">ORDER BY p.sales_volume DESC, p.create_time DESC</when>
+            <when test="sortBy == 'newest'">ORDER BY p.create_time DESC</when>
+            <when test="useFulltext and keyword != null and keyword != ''">ORDER BY relevance DESC, p.sales_volume DESC</when>
+            <otherwise>ORDER BY p.create_time DESC</otherwise>
+        </choose>
+    </select>
+
+    <select id="selectProductNameSuggest" resultType="java.lang.String">
+        SELECT DISTINCT name FROM product
+        WHERE status = 1 AND name LIKE CONCAT(#{prefix}, '%')
+        ORDER BY sales_volume DESC, create_time DESC
+        LIMIT #{limit}
+    </select>
+</mapper>

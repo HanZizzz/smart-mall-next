@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tongxin.smartmall.mapper.productMapper.ProductCategoryMapper">
+
+    <select id="existsByNameAndParentId" resultType="boolean">
+        SELECT COUNT(1) > 0
+        FROM product_categories
+        WHERE name = #{name}
+        <choose>
+            <when test="parentId == null or parentId == 0">
+                AND parent_id IS NULL
+            </when>
+            <otherwise>
+                AND parent_id = #{parentId}
+            </otherwise>
+        </choose>
+    </select>
+
+    <select id="existsByNameAndParentIdExcludingId" resultType="boolean">
+        SELECT COUNT(1) > 0
+        FROM product_categories
+        WHERE name = #{name}
+        AND id != #{excludeId}
+        <choose>
+            <when test="parentId == null">
+                AND (parent_id IS NULL OR parent_id = 0)
+            </when>
+            <otherwise>
+                AND parent_id = #{parentId}
+            </otherwise>
+        </choose>
+    </select>
+
+    <select id="selectHotCategoryPage" resultType="com.tongxin.smartmall.domain.vo.product.PdHotCategoryVo">
+        SELECT
+            c.id,
+            c.name,
+            c.parent_id,
+            CASE
+                WHEN c.parent_id IS NULL OR c.parent_id = 0 THEN '顶级分类'
+                ELSE COALESCE(cp.name, '未知父分类')
+            END AS parent_name,
+            c.level,
+            c.sort,
+            c.icon,
+            c.status,
+            c.create_time,
+            c.update_time,
+            COALESCE(pc.product_count, 0) AS product_count,
+            CASE
+                WHEN #{sortBy} = 'views' THEN COALESCE(cv.category_view_count, 0)
+                ELSE COALESCE(cs.category_sales_count, 0)
+            END AS hot_score
+        FROM product_categories c
+        LEFT JOIN product_categories cp ON cp.id = c.parent_id
+        LEFT JOIN (
+            SELECT p.category_id, COUNT(1) AS product_count
+            FROM product p
+            WHERE p.status = #{productStatus}
+            GROUP BY p.category_id
+        ) pc ON pc.category_id = c.id
+        LEFT JOIN (
+            SELECT p.category_id, SUM(ps.quantity) AS category_sales_count
+            FROM product p
+            LEFT JOIN product_sales ps ON ps.product_id = p.id
+            WHERE p.status = #{productStatus}
+            GROUP BY p.category_id
+        ) cs ON cs.category_id = c.id
+        LEFT JOIN (
+            SELECT p.category_id, COUNT(bh.id) AS category_view_count
+            FROM product p
+            LEFT JOIN browse_history bh ON bh.product_id = p.id
+            WHERE p.status = #{productStatus}
+            GROUP BY p.category_id
+        ) cv ON cv.category_id = c.id
+        WHERE c.status = #{categoryStatus}
+        ORDER BY hot_score DESC, c.sort DESC, c.id ASC
+    </select>
+
+    <select id="selectTopProductsByCategoryIds" resultType="com.tongxin.smartmall.domain.vo.product.PdHotCategoryProductVo">
+        SELECT t.category_id, t.id, t.name, t.main_image, t.price
+        FROM (
+            SELECT
+                p.category_id,
+                p.id,
+                p.name,
+                p.main_image,
+                p.price,
+                CASE
+                    WHEN #{sortBy} = 'views' THEN COALESCE(v.product_view_count, 0)
+                    ELSE COALESCE(s.product_sales_count, 0)
+                END AS hot_score,
+                ROW_NUMBER() OVER (
+                    PARTITION BY p.category_id
+                    ORDER BY
+                        CASE
+                            WHEN #{sortBy} = 'views' THEN COALESCE(v.product_view_count, 0)
+                            ELSE COALESCE(s.product_sales_count, 0)
+                        END DESC,
+                        p.sales_volume DESC,
+                        p.id DESC
+                ) AS rn
+            FROM product p
+            LEFT JOIN (
+                SELECT ps.product_id, SUM(ps.quantity) AS product_sales_count
+                FROM product_sales ps
+                GROUP BY ps.product_id
+            ) s ON s.product_id = p.id
+            LEFT JOIN (
+                SELECT bh.product_id, COUNT(1) AS product_view_count
+                FROM browse_history bh
+                GROUP BY bh.product_id
+            ) v ON v.product_id = p.id
+            WHERE p.status = #{productStatus}
+              AND p.category_id IN
+              <foreach collection="categoryIds" item="categoryId" open="(" separator="," close=")">
+                  #{categoryId}
+              </foreach>
+        ) t
+        WHERE t.rn &lt;= #{topProductLimit}
+        ORDER BY t.category_id ASC, t.hot_score DESC, t.id DESC
+    </select>
+</mapper>

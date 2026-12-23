@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>您的验证码 | [[${organisation_name}]]</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
+    img{border:0;height:auto;line-height:100%;outline:none;text-decoration:none;}
+    body{margin:0;padding:0;width:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Helvetica Neue',Helvetica,Arial,sans-serif;background-color:#f5f7fa;}
+    table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0;}
+    .wrap{width:100%;padding:40px 0;}
+    .card{max-width:420px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px rgba(24,144,255,.12);}
+    .header{background:linear-gradient(135deg,#1890ff 0%,#40a9ff 100%);padding:36px 24px 28px;text-align:center;color:#ffffff;border-radius:0 0 50% 50%/0 0 20% 20%;}
+    .header img{width:56px;margin-bottom:12px;}
+    .header h1{font-size:24px;margin:0;font-weight:600;letter-spacing:1px;}
+    .sub-title{font-size:14px;margin-top:6px;opacity:.9;}
+    .body{padding:36px 40px 24px;color:#333;}
+    .code-box{background:linear-gradient(135deg,#e6f7ff 0%,#bae7ff 100%);border-radius:12px;padding:24px 0;text-align:center;font-size:36px;font-weight:700;letter-spacing:6px;color:#1890ff;margin:24px 0 16px;}
+    .tips{font-size:13px;color:#8c8c8c;margin-top:24px;line-height:1.6;}
+    .footer{font-size:12px;color:#bfbfbf;text-align:center;padding:0 40px 32px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <table class="card">
+      <tr>
+        <td class="header">
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHZpZXdCb3g9IjAgMCA1NiA1NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTUwIDEwSDZDNC45IDEwIDQgMTAuOSA0IDEyVjQ0YzAgMS4xLjkgMiAyIDJoNDRjMS4xIDAgMi0uOSAyLTJWMTJjMC0xLjEtLjktMi0yLTJ6IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTUwIDEyTDI4IDI4TDYgMTIiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4=" alt="mail">
+          <h1>[[${organisation_name}]]</h1>
+          <div class="sub-title">您的验证码</div>
+        </td>
+      </tr>
+      <tr>
+        <td class="body">
+          <p>您好！</p>
+          <p>请输入以下验证码完成验证（10 分钟内有效）：</p>
+          <div class="code-box">[[${verification_code}]]</div>
+<!--          <div class="code-box">你的验证码是：<span th:text="${code}">默认验证码</span></div>-->
+          <p class="tips">为了您的账号安全，请勿将验证码告知他人。</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="footer">
+<!--           &copy;[[${year}]] 昇信教育平台 | 系统自动发送，请勿直接回复-->
+          <div>©<span th:text="${now_year}"></span> [[${organisation_name}]] 版权所有</div>
+          <div>系统自动发送，请勿直接回复</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

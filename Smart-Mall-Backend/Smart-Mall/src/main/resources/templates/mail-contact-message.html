@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>联系留言通知</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f3f4f6;
+            font-family: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+            color: #111827;
+        }
+
+        .wrap {
+            width: 100%;
+            padding: 34px 0;
+        }
+
+        .card {
+            width: 92%;
+            max-width: 700px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .top-line {
+            height: 3px;
+            background: linear-gradient(90deg, #0f172a 0%, #6b7280 58%, #b89b62 100%);
+        }
+
+        .header {
+            padding: 22px 28px 18px;
+            border-bottom: 1px solid #eef0f3;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 500;
+            color: #0f172a;
+        }
+
+        .content {
+            padding: 24px 28px 18px;
+        }
+
+        .meta {
+            background: #fafafa;
+            border: 1px solid #eceef1;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .row {
+            margin-bottom: 10px;
+            line-height: 1.65;
+        }
+
+        .row:last-child {
+            margin-bottom: 0;
+        }
+
+        .label {
+            display: inline-block;
+            width: 72px;
+            color: #6b7280;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        .value {
+            display: inline-block;
+            width: calc(100% - 78px);
+            color: #111827;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        .message-title {
+            margin: 20px 0 10px;
+            font-size: 13px;
+            color: #6b7280;
+            letter-spacing: 0.6px;
+        }
+
+        .message-box {
+            margin-top: 0;
+            padding: 16px;
+            background: #fbfbfc;
+            border: 1px solid #e6e8ec;
+            border-radius: 10px;
+            color: #111827;
+            font-size: 14px;
+            line-height: 1.85;
+            white-space: pre-wrap;
+        }
+
+        .footer {
+            padding: 16px 28px 20px;
+            color: #9ca3af;
+            font-size: 12px;
+            background: #fafafa;
+            border-top: 1px solid #eceef1;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="card">
+        <div class="top-line"></div>
+        <div class="header">
+            <p class="eyebrow">Contact Message</p>
+            <h1>网站联系留言通知</h1>
+        </div>
+        <div class="content">
+            <div class="meta">
+                <div class="row"><span class="label">姓名</span><span class="value" th:text="${senderName}">-</span></div>
+                <div class="row"><span class="label">邮箱</span><span class="value" th:text="${senderEmail}">-</span></div>
+                <div class="row"><span class="label">主题</span><span class="value" th:text="${subject}">-</span></div>
+                <div class="row"><span class="label">IP</span><span class="value" th:text="${ip}">-</span></div>
+            </div>
+
+            <div class="message-title">留言内容</div>
+            <div class="message-box" th:text="${message}">留言内容</div>
+        </div>
+        <div class="footer">
+            <span th:text="${organisation_name}">智慧商城平台</span>
+            <span> · </span>
+            <span th:text="${now_year}">2026</span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

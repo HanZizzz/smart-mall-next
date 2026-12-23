@@ -1,0 +1,38 @@
+package com.tongxin.smartmall.domain.vo.recommend;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Data;
+
+import java.io.Serializable;
+
+/**
+ * @Title: HotProductItemVo
+ * @Author: HanZizzz
+ * @Package: com.tongxin.smartmall.domain.vo.recommend
+ * @Date: 2026/3/10 10:00
+ * @Description: 热门商品项返回值对象
+ */
+@Data
+@Schema(description = "热门商品项返回值对象")
+public class HotProductItemVo implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @Schema(description = "商品ID")
+    private Long productId;
+
+    @Schema(description = "商品名称")
+    private String productName;
+
+    @Schema(description = "商品描述")
+    private String description;
+
+    @Schema(description = "商品价格")
+    private Double price;
+
+    @Schema(description = "商品主图")
+    private String mainImage;
+
+    @Schema(description = "销量")
+    private Integer salesCount;
+}

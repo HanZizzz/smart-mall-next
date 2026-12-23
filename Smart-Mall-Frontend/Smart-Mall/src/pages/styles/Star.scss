@@ -1,0 +1,407 @@
+@use 'sass:color';
+@use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
+
+.star-page {
+  min-height: 100vh;
+  background-color: $color-background;
+  font-family: $font-family-base;
+  color: $color-text;
+  line-height: 1.6;
+  width: 100%;
+
+  // Container
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box;
+
+    @include respond-to(sm) {
+      padding: 0 16px;
+    }
+
+    @include respond-to(xs) {
+      padding: 0 12px;
+    }
+  }
+
+  // Element Plus Row/Col 响应式修复
+  .el-row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+
+    @include respond-to(xs) {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+  }
+
+  .el-col {
+    @include respond-to(xs) {
+      padding-left: 8px !important;
+      padding-right: 8px !important;
+    }
+  }
+
+  // 全局图片响应式
+  img, .el-image, .el-image__inner {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* 页面标题 */
+.page-header {
+  background-color: $color-white;
+  padding: 60px 0;
+  margin-bottom: 40px;
+  border-bottom: 1px solid $color-border;
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 15px;
+    }
+  }
+
+  .page-title {
+    font-size: 36px;
+    font-weight: 300;
+    margin: 0;
+    color: $color-text;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .breadcrumb {
+    font-size: 14px;
+
+    a {
+      color: $color-text-secondary;
+      text-decoration: none;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+}
+
+/* 收藏商品区域 */
+.star-section {
+  padding: 80px 0;
+  
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  // 空状态
+  .empty-state {
+    text-align: center;
+    padding: 100px 0;
+
+    .shop-now-btn {
+      margin-top: 30px;
+      padding: 12px 32px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+  }
+
+  // 过滤和排序
+  .filter-sort {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+
+    @include respond-to(sm) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      // Radio Group 样式
+      :deep(.el-radio-group) {
+        background: rgba($color-text, 0.03);
+        padding: 6px;
+        border-radius: 50px;
+        border: 1px solid rgba($color-text, 0.06);
+        
+        .el-radio-button {
+          &__inner {
+            border: none !important;
+            background: transparent;
+            color: $color-text-secondary;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 12px 28px;
+            border-radius: 50px !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: none !important;
+            
+            &:hover {
+              color: $color-text;
+              background: rgba($color-text, 0.04);
+            }
+          }
+          
+          &.is-active {
+            .el-radio-button__inner {
+              background: white !important;
+              color: $color-text !important;
+              box-shadow: 0 4px 15px rgba($color-text, 0.08) !important;
+              font-weight: 600;
+              border: none !important;
+            }
+          }
+          
+          &:first-child .el-radio-button__inner {
+            border-radius: 50px !important;
+            border-left: none !important;
+          }
+          
+          &:last-child .el-radio-button__inner {
+            border-radius: 50px !important;
+          }
+        }
+      }
+    }
+
+    .sort-options {
+      .sort-select {
+        min-width: 200px;
+      }
+    }
+  }
+
+  // 商品网格
+  .product-grid {
+    margin-bottom: 40px;
+  }
+
+  // 商品卡片
+  .product-card {
+    margin-bottom: 40px;
+    transition: all 0.3s ease;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    
+    .product-image-wrapper {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      
+      .product-img {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s ease;
+        
+        &:hover {
+          transform: scale(1.08);
+        }
+      }
+      
+      .product-tag {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+      }
+      
+      .product-actions {
+        position: absolute;
+        bottom: -100px;
+        right: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: all 0.3s ease;
+        z-index: 10;
+        opacity: 0;
+        
+        .action-btn {
+          width: 48px;
+          height: 48px;
+          background-color: rgba(255, 255, 255, 0.95);
+          border: 1px solid $color-border;
+          border-radius: 8px;
+          transition: all 0.3s ease;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          font-size: 18px;
+          padding: 0;
+          margin: 0;
+          
+          &:hover {
+            background-color: $color-primary;
+            border-color: $color-primary;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          }
+
+          &.remove-btn {
+            &:hover {
+              background-color: #ff4757;
+              border-color: #ff4757;
+            }
+          }
+          
+          &.add-cart {
+            background-color: $color-primary;
+            border-color: $color-primary;
+            color: white;
+            
+            &:hover {
+              background-color: color.adjust($color-primary, $lightness: -10%);
+              transform: translateY(-3px);
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            }
+          }
+        }
+      }
+    }
+    
+    &:hover .product-actions {
+      bottom: 20px;
+      opacity: 1;
+    }
+    
+    .product-info {
+      padding: 20px;
+      
+      .product-name {
+        font-size: 16px;
+        font-weight: 500;
+        margin: 0 0 12px 0;
+        color: $color-text;
+        line-height: 1.4;
+        transition: color 0.3s ease;
+        
+        &:hover {
+          color: $color-primary;
+        }
+      }
+      
+      .product-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+        
+        .product-price {
+          font-size: 18px;
+          font-weight: 600;
+          color: $color-primary;
+          letter-spacing: 0.5px;
+        }
+        
+        .product-old-price {
+          font-size: 14px;
+          color: $color-text-secondary;
+          text-decoration: line-through;
+        }
+      }
+
+      .product-rating {
+        margin-top: 8px;
+      }
+    }
+  }
+
+  // 分页
+  .pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+
+    :deep(.el-pagination) {
+      .el-pager li {
+        &.is-active {
+          color: $color-primary;
+        }
+      }
+
+      .el-pagination__button {
+        &:hover {
+          color: $color-primary;
+        }
+      }
+    }
+  }
+}
+
+/* 响应式设计 */
+@include respond-to(md) {
+  .star-section {
+    padding: 60px 0;
+  }
+}
+
+@include respond-to(sm) {
+  .star-section {
+    padding: 40px 0;
+
+    .empty-state {
+      padding: 60px 0;
+    }
+
+    .filter-sort {
+      .filter-tabs {
+        :deep(.el-radio-group) {
+          .el-radio-button {
+            &__inner {
+              padding: 10px 20px;
+              font-size: 13px;
+            }
+          }
+        }
+      }
+
+      .sort-options {
+        .sort-select {
+          min-width: 180px;
+        }
+      }
+    }
+
+    .product-card {
+      margin-bottom: 30px;
+    }
+  }
+
+  .page-header {
+    padding: 40px 0;
+
+    .page-title {
+      font-size: 28px;
+    }
+  }
+}

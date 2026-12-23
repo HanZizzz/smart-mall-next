@@ -1,0 +1,273 @@
+@use 'sass:color';
+@use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
+
+.admin-users {
+  padding: $spacing-lg;
+  min-height: 100vh;
+  background-color: $color-background;
+
+  // 页面标题
+  .users-header {
+    margin-bottom: $spacing-xl;
+
+    .header-title {
+      font-size: $font-size-xl;
+      font-weight: 600;
+      color: $color-text;
+      margin-bottom: $spacing-xs;
+    }
+
+    .header-subtitle {
+      font-size: $font-size-base;
+      color: $color-text-secondary;
+    }
+  }
+
+  // 工具栏
+  .users-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+    padding: $spacing-md;
+    background-color: $color-white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-sm;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+
+    // 左侧搜索和筛选
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      flex-wrap: wrap;
+
+      // 搜索输入框
+      .search-input {
+        width: 300px;
+
+        :deep(.el-input__wrapper) {
+          height: 40px;
+          align-items: center;
+        }
+
+        :deep(.el-input__append-inner) {
+          height: 100%;
+          display: flex;
+          align-items: center;
+        }
+
+        @include respond-to(md) {
+          width: 250px;
+        }
+
+        @include respond-to(sm) {
+          width: 100%;
+        }
+      }
+
+      // 状态筛选和角色筛选
+      .status-filter,
+      .role-filter {
+        height: 40px;
+        vertical-align: middle;
+
+        :deep(.el-select__wrapper) {
+          height: 40px;
+          align-items: center;
+        }
+      }
+    }
+
+    // 右侧按钮
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      flex-wrap: wrap;
+    }
+  }
+
+  // 用户表格
+  .users-table {
+    background-color: $color-white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-sm;
+    padding: $spacing-md;
+    margin-bottom: $spacing-lg;
+
+    // 表格
+    :deep(.el-table) {
+      margin-bottom: $spacing-md;
+
+      // 表格头部
+      th {
+        font-weight: 600;
+        background-color: $color-background;
+      }
+
+      // 表格单元格
+      td {
+        vertical-align: middle;
+      }
+
+      // 头像单元格
+      .user-avatar-cell {
+        text-align: center;
+      }
+
+      // 用户名单元格
+      .user-name-cell {
+        font-weight: 500;
+      }
+
+      // 操作单元格
+      .user-actions-cell {
+        text-align: center;
+
+        :deep(.el-button) {
+          margin-right: $spacing-xs;
+        }
+      }
+
+      // 角色和状态标签
+      .role-badge,
+      .status-badge {
+        font-size: $font-size-sm;
+        padding: $spacing-xs $spacing-sm;
+      }
+    }
+
+    // 空状态
+    .empty-state {
+      padding: $spacing-2xl;
+      text-align: center;
+    }
+
+    // 表格底部
+    .table-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: $spacing-md;
+      flex-wrap: wrap;
+      gap: $spacing-md;
+
+      // 总记录数
+      .total-info {
+        font-size: $font-size-base;
+        color: $color-text-secondary;
+
+        .total-count {
+          font-weight: 600;
+          color: $color-primary;
+        }
+      }
+
+      // 分页
+      :deep(.el-pagination) {
+        margin: 0;
+      }
+    }
+  }
+
+  // 弹窗样式
+  :deep(.el-dialog) {
+    .el-dialog__header {
+      border-bottom: 1px solid $color-border;
+      padding: $spacing-lg;
+    }
+
+    .el-dialog__title {
+      font-size: $font-size-lg;
+      font-weight: 600;
+    }
+
+    .el-dialog__body {
+      padding: $spacing-lg;
+    }
+
+    .el-dialog__footer {
+      border-top: 1px solid $color-border;
+      padding: $spacing-lg;
+    }
+  }
+
+  // 用户详情样式
+  .user-detail {
+    .detail-item {
+      display: flex;
+      margin-bottom: $spacing-md;
+      padding: $spacing-sm 0;
+      border-bottom: 1px solid $color-border;
+
+      .detail-label {
+        width: 120px;
+        font-weight: 600;
+        color: $color-text-secondary;
+      }
+
+      .detail-value {
+        flex: 1;
+        color: $color-text;
+      }
+    }
+  }
+
+  // 响应式设计
+  @include respond-to(md) {
+    padding: $spacing-md;
+
+    .users-toolbar {
+      padding: $spacing-sm;
+    }
+
+    .users-table {
+      padding: $spacing-sm;
+    }
+  }
+
+  @include respond-to(sm) {
+    padding: $spacing-sm;
+
+    .users-header {
+      margin-bottom: $spacing-lg;
+
+      .header-title {
+        font-size: $font-size-lg;
+      }
+    }
+
+    .users-toolbar {
+      flex-direction: column;
+      align-items: stretch;
+
+      .toolbar-left,
+      .toolbar-right {
+        justify-content: stretch;
+
+        :deep(.el-button) {
+          flex: 1;
+        }
+      }
+    }
+
+    .users-table {
+      .table-footer {
+        flex-direction: column;
+        align-items: stretch;
+
+        .total-info {
+          text-align: center;
+        }
+
+        :deep(.el-pagination) {
+          display: flex;
+          justify-content: center;
+        }
+      }
+    }
+  }
+}

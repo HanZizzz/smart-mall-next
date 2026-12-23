@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.tongxin.smartmall.mapper.productMapper.ProductAdminMapper">
+
+    <!-- 基础字段查询 -->
+    <sql id="baseProductAdminColumns">
+        p.id,
+        MAX(p.name) as name,
+        MAX(p.spu_code) as spuCode,
+        MAX(p.description) as description,
+        MAX(p.price) as price,
+        MAX(p.original_price) as originalPrice,
+        MAX(p.stock) as stock,
+        MAX(c.name) as categoryName,
+        MAX(p.brand) as brand,
+        MAX(p.main_image) as mainImage,
+        MAX(p.images) as images,
+        MAX(p.status) as status,
+        IFNULL(MAX(u.username), '未知') as createByName,
+        MAX(p.create_time) as createTime,
+        MAX(p.update_time) as updateTime
+    </sql>
+
+    <select id="selectProductAdminPage" resultType="java.util.Map">
+        SELECT
+        <include refid="baseProductAdminColumns"/>
+        FROM product p
+        LEFT JOIN product_categories c ON p.category_id = c.id
+
+        <!-- 分情况关联表（createBy优先级最高） -->
+        <if test="bo.createBy != null and bo.createBy &gt;= 0">
+            -- 传createBy时：INNER JOIN强筛选
+            INNER JOIN product_management pm ON pm.product_id = p.id AND pm.create_by = #{bo.createBy}
+            INNER JOIN user u ON u.id = #{bo.createBy}
+        </if>
+        <if test="bo.createBy == null or bo.createBy &lt;= 0">
+            -- 不传createBy时：LEFT JOIN保留原有逻辑
+            LEFT JOIN product_management pm ON pm.product_id = p.id
+            LEFT JOIN user u ON pm.create_by = u.id
+        </if>
+
+        WHERE 1=1
+        <!-- 原有筛选条件 -->
+        <if test="bo.id != null">
+            AND p.id = #{bo.id}
+        </if>
+        <if test="bo.name != null and bo.name != ''">
+            AND p.name LIKE CONCAT('%', #{bo.name}, '%')
+        </if>
+        <if test="bo.description != null and bo.description != ''">
+            AND p.description LIKE CONCAT('%', #{bo.description}, '%')
+        </if>
+        <if test="bo.price != null and bo.price gt 0">
+            AND p.price >= #{bo.price} * 0.8
+            AND p.price &lt;= #{bo.price} * 1.2
+        </if>
+        <if test="bo.price == null">
+            <if test="bo.minPrice != null and bo.minPrice &gt;= 0">
+                AND p.price >= #{bo.minPrice}
+            </if>
+            <if test="bo.maxPrice != null and bo.maxPrice &gt;= 0">
+                AND p.price &lt;= #{bo.maxPrice}
+            </if>
+        </if>
+        <if test="bo.originalPrice != null and bo.originalPrice &gt; 0">
+            AND p.original_price = #{bo.originalPrice}
+        </if>
+        <if test="bo.categoryName != null and bo.categoryName != ''">
+            AND c.name LIKE CONCAT('%', #{bo.categoryName}, '%')
+        </if>
+        <if test="bo.brand != null and bo.brand != ''">
+            AND p.brand LIKE CONCAT('%', #{bo.brand}, '%')
+        </if>
+
+        <!-- GROUP BY只保留商品主键，所有其他字段用聚合函数包裹 -->
+        GROUP BY p.id
+        ORDER BY p.update_time DESC
+    </select>
+
+</mapper>

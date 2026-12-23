@@ -1,0 +1,540 @@
+@use 'sass:color';
+@use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
+
+// Gradient Button Style
+.btn-gradient {
+  @include btn-gradient;
+  border: none;
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba($color-primary, 0.3);
+  }
+
+  &.el-button--circle {
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+// Black Login Button Style
+.btn-black-login {
+  width: auto;
+  height: 48px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 1px;
+  background: transparent;
+  border: 2px solid $color-dark;
+  color: $color-dark;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  padding: 0 32px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+
+  &:hover {
+    background: $color-dark;
+    color: $color-white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-color: $color-dark;
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  @media (max-width: 576px) {
+    height: 40px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    padding: 0 24px;
+  }
+}
+
+.orders-page {
+  min-height: 100vh;
+  background-color: $color-background;
+  font-family: $font-family-base;
+  color: $color-text;
+  line-height: 1.6;
+  width: 100%;
+
+  // Container
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+    box-sizing: border-box;
+
+    @include respond-to(sm) {
+      padding: 0 16px;
+    }
+
+    @include respond-to(xs) {
+      padding: 0 12px;
+    }
+  }
+
+  // Page Header
+  .page-header {
+    background: $gradient-hero-bg;
+    color: white;
+    padding: 100px 0;
+    margin-bottom: 80px;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.15);
+    }
+    
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .page-title {
+      font-size: 48px;
+      font-weight: 300;
+      margin: 0;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+    
+    .breadcrumb {
+      font-size: 14px;
+      opacity: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      
+      a {
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          text-decoration: none;
+          opacity: 1;
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+
+  // Orders Content
+  .orders-content {
+    padding: 40px 0 80px;
+    
+    // Orders Filters
+    .orders-filters {
+      display: flex;
+      gap: 60px;
+      padding: 60px;
+      background: white;
+      border-radius: $border-radius-lg;
+      box-shadow: $shadow-md;
+      margin-bottom: 60px;
+      
+      .filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        
+        .filter-label {
+          font-size: 16px;
+          font-weight: 600;
+          color: $color-text;
+          margin-bottom: 4px;
+        }
+        
+        .el-select,
+        .el-date-picker {
+          min-width: 280px;
+          
+          .el-input__wrapper {
+            border-radius: $border-radius-md;
+            border: 2px solid $color-light-gray;
+            transition: all 0.3s ease;
+            padding: 12px 16px;
+            
+            &:hover {
+              border-color: $color-primary;
+              box-shadow: $shadow-sm;
+            }
+            
+            &.is-focus {
+              border-color: $color-primary;
+              box-shadow: 0 0 0 2px rgba($color-primary, 0.1);
+            }
+          }
+          
+          .el-select__input {
+            font-size: 16px;
+            color: $color-text;
+          }
+          
+          .el-date-editor {
+            font-size: 16px;
+            color: $color-text;
+          }
+        }
+      }
+      
+      @media (max-width: 992px) {
+        flex-direction: column;
+        gap: 32px;
+        padding: 40px;
+        
+        .filter-group {
+          width: 100%;
+          
+          .el-select,
+          .el-date-picker {
+            min-width: 100%;
+          }
+        }
+      }
+      
+      @media (max-width: 576px) {
+        padding: 32px;
+      }
+    }
+    
+    // Orders List
+    .orders-list {
+      background: white;
+      border-radius: $border-radius-lg;
+      padding: 48px;
+      box-shadow: $shadow-md;
+      
+      .orders-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 48px;
+        padding-bottom: 24px;
+        border-bottom: 2px solid $color-light-gray;
+        
+        h2 {
+          font-size: 32px;
+          font-weight: 300;
+          margin: 0;
+          color: $color-text;
+          letter-spacing: -0.5px;
+        }
+      }
+      
+      // Empty Orders
+      .empty-orders {
+        text-align: center;
+        padding: 60px 20px;
+        
+        .el-icon {
+          margin-bottom: 24px;
+          opacity: 0.6;
+        }
+        
+        h3 {
+          font-size: 24px;
+          font-weight: 500;
+          margin: 0 0 16px 0;
+          color: $color-text;
+        }
+        
+        p {
+          font-size: 16px;
+          color: $color-text-secondary;
+          margin: 0 0 32px 0;
+        }
+      }
+      
+      // Orders Items
+      .orders-items {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        
+        .order-card {
+          background: white;
+          border-radius: $border-radius-lg;
+          padding: 40px;
+          box-shadow: $shadow-sm;
+          transition: all 0.3s ease;
+          border: 1px solid $color-light-gray;
+          
+          &:hover {
+            box-shadow: $shadow-lg;
+            transform: translateY(-4px);
+          }
+          
+          .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid $color-light-gray;
+            
+            .order-info {
+              .order-number {
+                font-size: 24px;
+                font-weight: 600;
+                margin: 0 0 12px 0;
+                color: $color-text;
+                letter-spacing: -0.5px;
+              }
+              
+              .order-date {
+                font-size: 16px;
+                color: $color-text-secondary;
+                margin: 0;
+              }
+            }
+            
+            .order-status {
+              padding: 6px 16px;
+              border-radius: 20px;
+              font-size: 12px;
+              font-weight: 600;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+              
+              &.status-pending {
+                background: color.adjust($color-primary, $lightness: 40%);
+                color: $color-primary;
+              }
+              
+              &.status-processing {
+                background: color.adjust($color-primary, $lightness: 30%);
+                color: $color-primary;
+              }
+              
+              &.status-shipped {
+                background: color.adjust($color-success, $lightness: 40%);
+                color: $color-success;
+              }
+              
+              &.status-delivered {
+                background: color.adjust($color-success, $lightness: 40%);
+                color: $color-success;
+              }
+              
+              &.status-cancelled {
+                background: color.adjust($color-danger, $lightness: 40%);
+                color: $color-danger;
+              }
+              
+              &.status-failed {
+                background: color.adjust($color-danger, $lightness: 40%);
+                color: $color-danger;
+              }
+            }
+          }
+          
+          .order-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+            .shipping-info {
+              flex: 1;
+              margin-left: 24px;
+              padding: 16px;
+              background: $color-background;
+              border-radius: $border-radius-md;
+              
+              p {
+                font-size: 14px;
+                color: $color-text-secondary;
+                margin: 0 0 8px 0;
+                line-height: 1.4;
+                
+                strong {
+                  color: $color-text;
+                  margin-right: 8px;
+                }
+              }
+            }
+          }
+          
+          .order-items {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 32px;
+            
+            .order-item {
+              display: flex;
+              gap: 24px;
+              align-items: center;
+              padding: 20px;
+              background: $color-background;
+              border-radius: $border-radius-md;
+              
+              .item-image {
+                width: 100px;
+                height: 100px;
+                object-fit: cover;
+                border-radius: $border-radius-md;
+                box-shadow: $shadow-sm;
+              }
+              
+              .item-info {
+                flex: 1;
+                
+                .item-name {
+                  font-size: 18px;
+                  font-weight: 600;
+                  margin: 0 0 12px 0;
+                  color: $color-text;
+                  line-height: 1.4;
+                }
+                
+                .item-quantity {
+                  font-size: 16px;
+                  color: $color-text-secondary;
+                  margin: 0 0 12px 0;
+                }
+                
+                .item-price {
+                  font-size: 20px;
+                  font-weight: 700;
+                  margin: 0;
+                  color: $color-primary;
+                }
+              }
+            }
+          }
+          
+          .order-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 2px solid $color-light-gray;
+            
+            .summary-info {
+              .total-items {
+                font-size: 16px;
+                color: $color-text-secondary;
+                margin: 0 0 12px 0;
+              }
+              
+              .total-price {
+                font-size: 28px;
+                font-weight: 700;
+                margin: 0;
+                color: $color-text;
+                letter-spacing: -0.5px;
+              }
+            }
+            
+            .order-actions {
+              display: flex;
+              gap: 16px;
+              
+              .el-button {
+                border-radius: $border-radius-md;
+                font-size: 14px;
+                font-weight: 600;
+                padding: 14px 28px;
+                transition: all 0.3s ease;
+                
+                &:hover {
+                  transform: translateY(-2px);
+                  box-shadow: $shadow-md;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    // Pagination
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin-top: 80px;
+      
+      .el-pagination {
+        .el-pagination__sizes {
+          margin-right: 32px;
+          
+          .el-input__wrapper {
+            border-radius: $border-radius-md;
+            border: 2px solid $color-light-gray;
+            transition: all 0.3s ease;
+            
+            &:hover {
+              border-color: $color-primary;
+              box-shadow: $shadow-sm;
+            }
+          }
+        }
+        
+        .el-pagination__btn {
+          border-radius: $border-radius-md;
+          transition: all 0.3s ease;
+          padding: 12px 16px;
+          
+          &:hover:not(.is-disabled) {
+            transform: translateY(-2px);
+            box-shadow: $shadow-md;
+            border-color: $color-primary;
+          }
+        }
+        
+        .el-pagination__btn.is-active {
+          background: $gradient-primary;
+          border-color: transparent;
+          font-weight: 700;
+          box-shadow: $shadow-md;
+        }
+      }
+    }
+  }
+}

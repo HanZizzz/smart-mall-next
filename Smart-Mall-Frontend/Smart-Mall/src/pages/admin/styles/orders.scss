@@ -1,0 +1,385 @@
+// Admin Order Management Styles - Modern & Clean Design
+
+@use 'sass:color';
+@use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
+
+.admin-orders {
+  min-height: 100vh;
+  background-color: $color-background;
+  font-family: $font-family-base;
+  color: $color-text;
+  line-height: 1.6;
+  padding: $spacing-2xl $spacing-xl;
+
+  @include respond-to(md) {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  @include respond-to(sm) {
+    padding: $spacing-md $spacing-sm;
+  }
+
+  // Page Header
+  .orders-header {
+    margin-bottom: $spacing-2xl;
+
+    .header-title {
+      font-size: $font-size-4xl;
+      font-weight: 300;
+      color: $color-text;
+      letter-spacing: -0.5px;
+      margin: 0 0 $spacing-sm 0;
+
+      @include respond-to(sm) {
+        font-size: $font-size-2xl;
+      }
+    }
+
+    .header-subtitle {
+      font-size: $font-size-base;
+      color: $color-text-secondary;
+      margin: 0;
+
+      @include respond-to(sm) {
+        font-size: $font-size-sm;
+      }
+    }
+  }
+
+  // Toolbar Section
+  .orders-toolbar {
+    background: white;
+    border-radius: $border-radius-lg;
+    padding: $spacing-xl;
+    box-shadow: $shadow-md;
+    margin-bottom: $spacing-lg;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+
+    @include respond-to(md) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .toolbar-left {
+      display: flex;
+      gap: $spacing-md;
+      align-items: center;
+      flex-wrap: wrap;
+
+      .search-input {
+        width: 300px;
+
+        @include respond-to(md) {
+          width: 100%;
+        }
+      }
+    }
+
+    .toolbar-right {
+      display: flex;
+      gap: $spacing-md;
+      align-items: center;
+
+      .btn-refresh {
+        .el-icon {
+          animation: rotate 2s linear infinite;
+        }
+
+        @keyframes rotate {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+      }
+    }
+  }
+
+  // Order Table
+  .orders-table {
+    background: white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-md;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-lg;
+
+    .el-table {
+      .amount-text {
+        font-weight: 600;
+        color: $color-primary;
+      }
+
+      .status-badge {
+        padding: $spacing-xs $spacing-sm;
+        border-radius: $border-radius-sm;
+        font-size: $font-size-sm;
+        font-weight: 500;
+      }
+
+      .order-actions-cell {
+        .el-button {
+          margin-right: $spacing-xs;
+        }
+      }
+    }
+
+    .table-footer {
+      padding: $spacing-lg 0 0 0;
+      border-top: 1px solid rgba($color-border, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: $spacing-md;
+
+      .total-info {
+        font-size: $font-size-base;
+        color: $color-text-secondary;
+
+        .total-count {
+          font-weight: 600;
+          color: $color-primary;
+        }
+      }
+    }
+  }
+
+  // 订单详情弹窗
+  .order-detail-modal {
+    .order-detail {
+      padding: 20px 0;
+    }
+    
+    // 订单状态概览
+    .order-overview {
+      margin-bottom: 30px;
+      
+      .order-status-card {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        
+        .status-item {
+          flex: 1;
+          min-width: 180px;
+          
+          .status-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+            display: block;
+          }
+          
+          .status-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+          }
+          
+          .el-tag {
+            font-size: 14px;
+            padding: 6px 16px;
+          }
+        }
+      }
+    }
+    
+    // 通用section样式
+    .order-info-section,
+    .amount-section,
+    .shipping-section,
+    .products-section {
+      margin-bottom: 30px;
+    }
+    
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: $color-primary;
+      position: relative;
+      padding-left: 12px;
+      
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 16px;
+        background: $color-primary;
+        border-radius: 2px;
+      }
+    }
+    
+    // 信息网格
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      
+      .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        
+        .info-label {
+          font-size: 14px;
+          color: #666;
+        }
+        
+        .info-value {
+          font-size: 14px;
+          color: #333;
+          font-weight: 500;
+        }
+      }
+    }
+    
+    // 金额信息
+    .amount-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      
+      .amount-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        
+        &:last-child {
+          margin-bottom: 0;
+          padding-top: 14px;
+          border-top: 1px solid #e9ecef;
+        }
+        
+        .amount-label {
+          font-size: 14px;
+          color: #666;
+        }
+        
+        .amount-value {
+          font-size: 14px;
+          color: #333;
+          font-weight: 500;
+          
+          &.discount {
+            color: #ff4d4f;
+          }
+          
+          &.total {
+            font-size: 18px;
+            font-weight: 600;
+            color: $color-primary;
+          }
+        }
+      }
+    }
+    
+    // 收货信息
+    .shipping-card {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      
+      .info-row {
+        display: flex;
+        margin-bottom: 14px;
+        align-items: flex-start;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+        
+        .info-label {
+          width: 90px;
+          font-size: 14px;
+          color: #666;
+          flex-shrink: 0;
+        }
+        
+        .info-value {
+          font-size: 14px;
+          color: #333;
+          font-weight: 500;
+          flex: 1;
+          
+          &.address {
+            line-height: 1.5;
+          }
+        }
+      }
+    }
+    
+    // 商品信息
+    .products-table {
+      margin-top: 10px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      border-radius: 8px;
+      overflow: hidden;
+      
+      th {
+        background-color: #f8f9fa !important;
+        font-weight: 600;
+        color: #333;
+      }
+      
+      .product-name {
+        font-size: 14px;
+        color: #333;
+        font-weight: 500;
+      }
+      
+      .subtotal {
+        font-weight: 600;
+        color: $color-primary;
+      }
+    }
+  }
+
+  // Ship Modal
+  .ship-modal {
+    .el-form {
+      margin-bottom: 0;
+    }
+  }
+
+  // Empty State
+  .empty-state {
+    text-align: center;
+    padding: $spacing-2xl;
+
+    .empty-icon {
+      font-size: 64px;
+      color: $color-text-muted;
+      margin-bottom: $spacing-lg;
+    }
+
+    .empty-title {
+      font-size: $font-size-xl;
+      color: $color-text;
+      margin-bottom: $spacing-sm;
+    }
+
+    .empty-desc {
+      font-size: $font-size-base;
+      color: $color-text-secondary;
+      margin-bottom: $spacing-lg;
+    }
+  }
+}

@@ -1,0 +1,79 @@
+@use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
+
+.admin-product-skus {
+  min-height: 100vh;
+  background-color: $color-background;
+  padding: calc(70px + #{$spacing-2xl}) $spacing-xl $spacing-2xl;
+
+  @include respond-to(md) {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  .skus-header {
+    margin-bottom: $spacing-2xl;
+
+    .header-title {
+      font-size: $font-size-4xl;
+      font-weight: 300;
+      margin: 0 0 $spacing-sm 0;
+    }
+
+    .header-subtitle {
+      color: $color-text-secondary;
+      margin: 0;
+    }
+  }
+
+  .skus-toolbar {
+    background: white;
+    border-radius: $border-radius-lg;
+    padding: $spacing-xl;
+    box-shadow: $shadow-md;
+    margin-bottom: $spacing-lg;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+    align-items: center;
+    justify-content: space-between;
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-md;
+      align-items: center;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .product-select {
+      min-width: 320px;
+      flex: 1;
+      max-width: 480px;
+    }
+  }
+
+  .skus-table-wrap {
+    background: white;
+    border-radius: $border-radius-lg;
+    padding: $spacing-lg;
+    box-shadow: $shadow-md;
+  }
+
+  .spec-preview {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  .sku-image {
+    width: 48px;
+    height: 48px;
+    border-radius: $border-radius-sm;
+  }
+
+  .form-hint {
+    margin-left: $spacing-sm;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}

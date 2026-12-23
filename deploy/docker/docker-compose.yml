@@ -1,0 +1,67 @@
+# Smart-Mall 本地开发 — 仅中间件，端口映射到宿主机
+# 前后端在本地运行（IDE / mvn / npm），通过 localhost:3306 / :6379 连接
+#
+# 启动: .\scripts\up.ps1
+# 本地跑应用: .\scripts\run-local.ps1
+#
+# 可选全栈容器化见 docker-compose.fullstack.yml + .\scripts\up.ps1 -FullStack
+
+name: smart-mall
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: smart-mall-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: smart_mall
+      TZ: Asia/Shanghai
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ../../SQL/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ../../SQL/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --ngram_token_size=2
+      --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  redis:
+    image: redis:7-alpine
+    container_name: smart-mall-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # 可选：docker compose --profile ai up -d
+  ollama:
+    profiles: ["ai"]
+    image: ollama/ollama:latest
+    container_name: smart-mall-ollama
+    restart: unless-stopped
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  mysql_data:
+  redis_data:
+  ollama_data:

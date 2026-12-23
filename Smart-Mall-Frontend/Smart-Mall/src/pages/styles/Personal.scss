@@ -1,0 +1,661 @@
+@use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
+@use 'sass:color';
+
+// Personal Page Styles
+
+.personal-page {
+  // 容器
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box;
+
+    @include respond-to(sm) {
+      padding: 0 16px;
+    }
+
+    @include respond-to(xs) {
+      padding: 0 12px;
+    }
+  }
+
+  // Element Plus Row/Col 响应式修复
+  .el-row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .el-col {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  // 全局图片响应式
+  img, .el-image, .el-image__inner {
+    max-width: 100%;
+    height: auto;
+  }
+
+  // 个人信息部分
+  .profile-section {
+    padding: 80px 0;
+    background: white;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, $color-primary, $color-secondary);
+    }
+
+    .profile-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+  
+      .avatar-wrapper {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: $shadow-lg;
+        transition: all 0.3s ease;
+        position: relative;
+  
+        @include respond-to(lg) {
+          width: 180px;
+          height: 180px;
+        }
+  
+        @include respond-to(md) {
+          width: 150px;
+          height: 150px;
+        }
+  
+        @include respond-to(sm) {
+          width: 120px;
+          height: 120px;
+        }
+  
+        @include respond-to(xs) {
+          width: 100px;
+          height: 100px;
+        }
+  
+        .avatar {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+  
+        &:hover {
+          transform: scale(1.05);
+          box-shadow: $shadow-xl;
+        }
+      }
+  
+      // 在线状态指示器
+      .status-indicator {
+        position: absolute;
+        bottom: 20px;
+        right: 30%;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #10b981;
+        border: 3px solid white;
+        box-shadow: $shadow-sm;
+      }
+    }
+
+    .profile-content {
+      padding: 20px 0;
+
+      .profile-header {
+        margin-bottom: 30px;
+      }
+
+      .section-subtitle {
+        font-size: 14px;
+        font-weight: 600;
+        color: $color-primary;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+        display: block;
+      }
+
+      .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: $color-text;
+        margin-bottom: 24px;
+        line-height: 1.2;
+      }
+
+      .profile-text {
+        font-size: 16px;
+        line-height: 1.6;
+        color: $color-text-secondary;
+        margin-bottom: 20px;
+      }
+
+      // 用户角色样式
+      .user-role {
+        margin-bottom: 20px;
+
+        .el-tag {
+          font-size: 14px;
+          padding: 6px 12px;
+        }
+      }
+
+      // 个人详细信息样式
+      .profile-details {
+        margin-top: 30px;
+        padding: 30px;
+        background: white;
+        border-radius: $border-radius-lg;
+        box-shadow: $shadow-md;
+        transition: all 0.3s ease;
+
+        &:hover {
+          box-shadow: $shadow-lg;
+        }
+
+        .details-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 25px;
+          padding-bottom: 15px;
+          border-bottom: 1px solid rgba($color-text, 0.05);
+
+          h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: $color-text;
+            margin: 0;
+          }
+
+          // Edit Details按钮样式
+          .el-button--primary {
+            border: 2px solid $color-primary;
+            color: $color-primary;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 8px 20px;
+            border-radius: $border-radius-sm;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+
+            &::before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: -100%;
+              width: 100%;
+              height: 100%;
+              background: linear-gradient(90deg, transparent, rgba($color-primary, 0.2), transparent);
+              transition: left 0.6s ease;
+            }
+
+            &:hover {
+              background: $color-primary;
+              color: white;
+              transform: translateY(-2px);
+              box-shadow: 0 8px 20px rgba($color-primary, 0.3);
+              border-color: $color-primary;
+
+              &::before {
+                left: 100%;
+              }
+            }
+
+            &:active {
+              transform: translateY(0);
+            }
+          }
+        }
+
+        .detail-item {
+          margin-bottom: 12px;
+          display: flex;
+          align-items: center;
+
+          .detail-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: $color-text-secondary;
+            width: 100px;
+          }
+
+          .detail-value {
+            font-size: 14px;
+            color: $color-text;
+            font-weight: 400;
+          }
+        }
+      }
+
+      .profile-stats {
+        margin-top: 30px;
+
+        .stat-item {
+          text-align: center;
+          padding: 20px;
+          background: white;
+          border-radius: $border-radius-lg;
+          box-shadow: $shadow-sm;
+          transition: all 0.3s ease;
+
+          &:hover {
+            transform: translateY(-5px);
+            box-shadow: $shadow-md;
+          }
+
+          .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: $color-primary;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+          }
+
+          .stat-label {
+            font-size: 14px;
+            color: $color-text-secondary;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+        }
+      }
+    }
+  }
+
+  // 功能卡片部分
+  .features-section {
+    padding: 100px 0;
+
+    .section-header {
+      margin-bottom: 60px;
+      text-align: center;
+
+      .section-subtitle {
+        font-size: 14px;
+        font-weight: 600;
+        color: $color-primary;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+        display: block;
+      }
+
+      .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: $color-text;
+        margin-bottom: 24px;
+        line-height: 1.2;
+      }
+    }
+
+    .feature-card {
+        background: white;
+        padding: 50px 40px;
+        border-radius: $border-radius-lg;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 4px;
+          background: linear-gradient(90deg, $color-primary, $color-secondary);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.3s ease;
+        }
+
+        &:hover {
+          transform: translateY(-8px);
+          box-shadow: $shadow-xl;
+
+          &::before {
+            transform: scaleX(1);
+          }
+
+          .feature-icon {
+            transform: scale(1.1);
+          }
+
+          .feature-btn {
+            transform: translateY(-2px);
+            box-shadow: $shadow-md;
+          }
+        }
+
+        .feature-icon {
+          margin-bottom: 24px;
+        }
+
+        .feature-title {
+          font-size: 20px;
+          font-weight: 600;
+          color: $color-text;
+          margin-bottom: 16px;
+        }
+
+        .feature-description {
+          font-size: 14px;
+          line-height: 1.6;
+          color: $color-text-secondary;
+          margin-bottom: 24px;
+        }
+
+        // 功能按钮样式（包括View Wishlist）
+        .feature-btn {
+          border: 2px solid $color-primary;
+          color: $color-primary;
+          background: transparent;
+          font-size: 14px;
+          font-weight: 600;
+          letter-spacing: 1px;
+          padding: 10px 24px;
+          border-radius: $border-radius-sm;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          position: relative;
+          overflow: hidden;
+          min-width: 140px;
+
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba($color-primary, 0.2), transparent);
+            transition: left 0.6s ease;
+          }
+
+          &:hover {
+            background: $color-primary;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba($color-primary, 0.3);
+            border-color: $color-primary;
+
+            &::before {
+              left: 100%;
+            }
+          }
+
+          &:active {
+            transform: translateY(0);
+          }
+        }
+      }
+  }
+
+  // 历史记录部分
+  .history-section {
+    padding: 100px 0;
+    background: linear-gradient(135deg, rgba($color-text, 0.02) 0%, rgba($color-primary, 0.02) 100%);
+
+    .section-header {
+      margin-bottom: 40px;
+
+      .section-subtitle {
+        font-size: 14px;
+        font-weight: 600;
+        color: $color-primary;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 16px;
+        display: block;
+      }
+
+      .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: $color-text;
+        margin-bottom: 24px;
+        line-height: 1.2;
+      }
+    }
+
+    .history-card {
+      background: white;
+      padding: 40px;
+      border-radius: $border-radius-lg;
+      transition: all 0.3s ease;
+      border: 1px solid rgba($color-text, 0.05);
+
+      &:hover {
+        box-shadow: $shadow-lg;
+        transform: translateY(-5px);
+      }
+
+      .history-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: $color-text;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .history-list {
+        margin-bottom: 20px;
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba($color-text, 0.05);
+            transition: all 0.2s ease;
+
+            &:hover {
+              background: rgba($color-primary, 0.02);
+              padding-left: 10px;
+            }
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          .history-image {
+            width: 60px;
+            height: 60px;
+            border-radius: $border-radius-md;
+            margin-right: 15px;
+          }
+
+          .payment-status {
+            width: 80px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-right: 15px;
+
+            &.Completed {
+              background: rgba(16, 185, 129, 0.1);
+              color: #10b981;
+            }
+
+            &.Pending {
+              background: rgba(245, 158, 11, 0.1);
+              color: #f59e0b;
+            }
+          }
+
+          .history-info {
+            flex: 1;
+
+            .history-item-title {
+              font-size: 16px;
+              font-weight: 500;
+              color: $color-text;
+              margin-bottom: 5px;
+            }
+
+            .history-item-amount {
+              font-size: 14px;
+              font-weight: 600;
+              color: $color-primary;
+              margin-bottom: 5px;
+            }
+
+            .history-item-time {
+              font-size: 12px;
+              color: $color-text-secondary;
+            }
+          }
+        }
+      }
+
+      .history-more {
+        font-size: 14px;
+        color: $color-primary;
+
+        &:hover {
+          color: darken($color-primary, 10%);
+        }
+      }
+    }
+  }
+
+  // 地址弹窗样式
+  .address-dialog-content {
+    max-height: 60vh;
+    overflow-y: auto;
+
+    .address-card {
+      background: white;
+      padding: 32px;
+      border-radius: $border-radius-lg;
+      transition: all 0.3s ease;
+      border: 1px solid rgba($color-text, 0.05);
+
+      &:hover {
+        box-shadow: $shadow-lg;
+        transform: translateY(-3px);
+      }
+
+      &:hover {
+        box-shadow: $shadow-md;
+      }
+
+      &.add-address {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 200px;
+        border: 2px dashed rgba($color-primary, 0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+          border-color: $color-primary;
+          background: rgba($color-primary, 0.08);
+          transform: translateY(-5px);
+
+          .add-icon {
+            transform: scale(1.1);
+          }
+        }
+
+        .add-icon {
+          margin-bottom: 16px;
+        }
+
+        .add-title {
+          font-size: 18px;
+          font-weight: 600;
+          color: $color-text;
+          margin-bottom: 8px;
+        }
+
+        .add-description {
+          font-size: 14px;
+          color: $color-text-secondary;
+          margin: 0;
+        }
+      }
+
+      .address-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+
+        .address-name {
+          font-size: 18px;
+          font-weight: 600;
+          color: $color-text;
+          margin: 0;
+        }
+
+        .address-actions {
+          display: flex;
+          gap: 10px;
+
+          .address-edit {
+            color: $color-primary;
+
+            &:hover {
+              color: darken($color-primary, 10%);
+            }
+          }
+        }
+      }
+
+      .address-details {
+        font-size: 14px;
+        line-height: 1.4;
+        color: $color-text-secondary;
+        margin-bottom: 8px;
+      }
+
+      .address-phone {
+        font-size: 14px;
+        color: $color-text;
+        margin: 16px 0;
+      }
+
+      .address-actions {
+        margin-top: 20px;
+      }
+    }
+  }
+}
+

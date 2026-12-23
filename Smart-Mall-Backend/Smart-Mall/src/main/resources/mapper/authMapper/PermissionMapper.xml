@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.tongxin.smartmall.mapper.authMapper.PermissionMapper">
+
+    <select id="selectPermissionCodesByUserId" resultType="java.lang.String">
+        SELECT DISTINCT p.permission_code
+        FROM user_role ur
+                 INNER JOIN role_permission rp ON ur.role_id = rp.role_id
+                 INNER JOIN permission p ON rp.permission_id = p.id
+        WHERE ur.user_id = #{userId}
+          AND p.permission_code IS NOT NULL
+          AND p.permission_code != ''
+    </select>
+</mapper>

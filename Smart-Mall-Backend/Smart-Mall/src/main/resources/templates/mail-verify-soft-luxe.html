@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>验证码 | [[${organisation_name}]]</title>
+  <style>
+    body { margin: 0; padding: 0; background: #f3f1f2; color: #1c1c1c; font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    table { border-collapse: collapse; border-spacing: 0; }
+    .container { width: 100%; padding: 34px 12px; }
+    .card { width: 100%; max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #ece8ea; }
+    .hero { padding: 36px 36px 28px; background: linear-gradient(180deg, #f8f4f5 0%, #ffffff 100%); }
+    .tag { display: inline-block; margin-bottom: 14px; padding: 4px 10px; background: #f8edf0; color: #cc8f9b; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; }
+    .hero h1 { margin: 0; font-size: 36px; line-height: 1.15; font-weight: 300; color: #171717; }
+    .hero h1 span { color: #e1a8b2; font-weight: 600; }
+    .body { padding: 14px 36px 20px; color: #4b4b4b; font-size: 16px; line-height: 1.9; }
+    .code { display: inline-block; margin: 14px 0; padding: 12px 18px; background: #111111; color: #ffffff; font-size: 30px; letter-spacing: 8px; font-weight: 500; }
+    .note { color: #8c8c8c; font-size: 13px; }
+    .footer { padding: 0 36px 30px; color: #8c8c8c; font-size: 12px; line-height: 1.8; }
+    .line { height: 1px; background: #f0ecee; margin-bottom: 14px; }
+    @media screen and (max-width: 640px) {
+      .hero, .body, .footer { padding-left: 20px; padding-right: 20px; }
+      .hero h1 { font-size: 30px; }
+      .code { font-size: 27px; letter-spacing: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <table class="container" role="presentation" width="100%">
+    <tr>
+      <td>
+        <table class="card" role="presentation">
+          <tr>
+            <td class="hero">
+              <span class="tag">Limited Access</span>
+              <h1>Exclusive Verification <br><span>Unique Code</span></h1>
+            </td>
+          </tr>
+          <tr>
+            <td class="body">
+              <p style="margin:0 0 6px;">您好，验证码已生成，请在 10 分钟内完成验证：</p>
+              <div class="code">[[${verification_code}]]</div>
+              <p class="note" style="margin:0;">如果不是您本人操作，请忽略本邮件并及时检查账号安全。</p>
+            </td>
+          </tr>
+          <tr>
+            <td class="footer">
+              <div class="line"></div>
+              <div>© [[${now_year}]] [[${organisation_name}]]</div>
+              <div>系统自动发送，请勿直接回复。</div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

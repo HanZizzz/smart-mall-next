@@ -1,0 +1,151 @@
+// Admin Category Management Styles - Modern & Clean Design
+
+@use 'sass:color';
+@use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
+
+.admin-categories {
+  min-height: 100vh;
+  background-color: $color-background;
+  font-family: $font-family-base;
+  color: $color-text;
+  line-height: 1.6;
+  padding: $spacing-2xl $spacing-xl;
+
+  @include respond-to(md) {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  @include respond-to(sm) {
+    padding: $spacing-md $spacing-sm;
+  }
+
+  // Page Header
+  .categories-header {
+    margin-bottom: $spacing-2xl;
+
+    .header-title {
+      font-size: $font-size-4xl;
+      font-weight: 300;
+      color: $color-text;
+      letter-spacing: -0.5px;
+      margin: 0 0 $spacing-sm 0;
+
+      @include respond-to(sm) {
+        font-size: $font-size-2xl;
+      }
+    }
+
+    .header-subtitle {
+      font-size: $font-size-base;
+      color: $color-text-secondary;
+      margin: 0;
+
+      @include respond-to(sm) {
+        font-size: $font-size-sm;
+      }
+    }
+  }
+
+  // Toolbar Section
+  .categories-toolbar {
+    background: white;
+    border-radius: $border-radius-lg;
+    padding: $spacing-xl;
+    box-shadow: $shadow-md;
+    margin-bottom: $spacing-lg;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+
+    @include respond-to(md) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  // Category Table
+  .categories-table {
+    background: white;
+    border-radius: $border-radius-lg;
+    box-shadow: $shadow-md;
+    overflow: hidden;
+
+    .el-table {
+      .category-name-cell {
+        font-weight: 500;
+      }
+
+      .category-status-cell {
+        .status-badge {
+          padding: $spacing-xs $spacing-sm;
+          border-radius: $border-radius-sm;
+          font-size: $font-size-sm;
+          font-weight: 500;
+
+          &.status-active {
+            background: rgba($color-success, 0.1);
+            color: $color-success;
+          }
+
+          &.status-inactive {
+            background: rgba($color-danger, 0.1);
+            color: $color-danger;
+          }
+        }
+      }
+
+      .category-actions-cell {
+        .action-buttons {
+          display: flex;
+          gap: $spacing-xs;
+
+          .el-button {
+            padding: $spacing-xs $spacing-sm;
+          }
+        }
+      }
+    }
+
+    .table-footer {
+      padding: $spacing-lg;
+      border-top: 1px solid rgba($color-border, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: $spacing-md;
+
+      .total-info {
+        font-size: $font-size-base;
+        color: $color-text-secondary;
+
+        .total-count {
+          font-weight: 600;
+          color: $color-primary;
+        }
+      }
+    }
+  }
+
+  // Add Category Modal
+  .add-category-modal {
+    .category-form {
+      padding: $spacing-lg 0;
+
+      .el-form {
+        .el-form-item {
+          margin-bottom: $spacing-lg;
+
+          .el-input,
+          .el-select,
+          .el-input-number {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

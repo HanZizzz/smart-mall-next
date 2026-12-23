@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>活动通知 | [[${organisation_name}]]</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #efefef;
+      color: #141414;
+      font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    table {
+      border-collapse: collapse;
+      border-spacing: 0;
+    }
+    .container {
+      width: 100%;
+      padding: 44px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e8e8e8;
+    }
+    .hero {
+      padding: 48px 44px 34px;
+      background: #111111;
+      color: #f7f7f7;
+    }
+    .eyebrow {
+      margin: 0 0 14px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bfbfbf;
+    }
+    .title {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1.2;
+      font-weight: 300;
+      letter-spacing: 0.3px;
+    }
+    .body {
+      padding: 34px 44px 22px;
+      color: #3f3f3f;
+      font-size: 16px;
+      line-height: 1.95;
+    }
+    .activity-title {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.45;
+      color: #161616;
+      font-weight: 400;
+    }
+    .content {
+      margin: 0;
+      white-space: pre-wrap;
+      color: #595959;
+    }
+    .cta-wrap {
+      padding: 0 44px 30px;
+    }
+    .cta {
+      display: inline-block;
+      padding: 10px 22px;
+      border: 1px solid #111111;
+      background: #111111;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+    }
+    .footer {
+      padding: 0 44px 34px;
+      color: #8c8c8c;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .line {
+      height: 1px;
+      background: #ededed;
+      margin-bottom: 18px;
+    }
+    @media screen and (max-width: 640px) {
+      .hero,
+      .body,
+      .cta-wrap,
+      .footer {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+      .title {
+        font-size: 30px;
+      }
+      .activity-title {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <table class="container" role="presentation" width="100%">
+    <tr>
+      <td>
+        <table class="card" role="presentation">
+          <tr>
+            <td class="hero">
+              <p class="eyebrow">Curated Campaign</p>
+              <h1 class="title">本期精选活动</h1>
+            </td>
+          </tr>
+          <tr>
+            <td class="body">
+              <h2 class="activity-title">[[${title}]]</h2>
+              <p class="content">[[${content}]]</p>
+            </td>
+          </tr>
+          <tr>
+            <td class="cta-wrap">
+              <a class="cta" th:href="${ctaUrl} ?: '#'" href="#" th:text="${ctaText} ?: '查看活动'">查看活动</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="footer">
+              <div class="line"></div>
+              <div>© [[${now_year}]] [[${organisation_name}]]</div>
+              <div>系统自动发送，请勿直接回复。</div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

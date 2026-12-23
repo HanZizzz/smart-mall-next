@@ -1,0 +1,182 @@
+
+
+.merchant-verify-email-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-background;
+  padding: 16px;
+  box-sizing: border-box;
+  font-family: $font-family-base;
+  color: $color-text;
+  line-height: 1.6;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.verify-section {
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+}
+
+.verify-container {
+  width: 100%;
+  min-height: 80vh;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  position: relative;
+  background-color: #ffffff;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.verify-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  max-height: 80vh;
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-size: 42px;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: $color-text-secondary;
+  margin: 0;
+  font-weight: 400;
+}
+
+.form-section {
+  width: 100%;
+  max-width: 480px;
+}
+
+.verify-card {
+  border-radius: 16px;
+  border: 1px solid $color-border;
+  background-color: $color-white;
+}
+
+.card-header {
+  font-size: 20px;
+  font-weight: 600;
+  color: $color-text;
+  text-align: center;
+}
+
+.info-alert {
+  margin-bottom: 24px;
+}
+
+.verify-form {
+  padding: 8px 0;
+}
+
+.code-input-section {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.code-input {
+  flex: 1;
+}
+
+.resend-button {
+  white-space: nowrap;
+}
+
+.verify-button {
+  width: 100%;
+  font-weight: 600;
+  height: 48px;
+  font-size: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+}
+
+.verify-button:hover {
+  background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
+}
+
+.timer-section {
+  margin-top: 20px;
+}
+
+.back-section {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.back-link {
+  text-decoration: none;
+  color: $color-text-secondary;
+  font-size: 14px;
+  
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .merchant-verify-email-page {
+    padding: 8px;
+  }
+  
+  .verify-content {
+    padding: 30px 20px;
+  }
+  
+  .logo {
+    font-size: 32px;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+  }
+  
+  .code-input-section {
+    flex-direction: column;
+  }
+  
+  .resend-button {
+    width: 100%;
+  }
+}

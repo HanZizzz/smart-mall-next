@@ -1,0 +1,298 @@
+@use 'sass:color';
+@use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
+
+// ============================================
+// Merchant Products Page Styles - Minimalist & Modern Design
+// ============================================
+
+.merchant-products {
+  min-height: 100vh;
+  background-color: $color-background;
+  font-family: $font-family-base;
+  color: $color-text;
+  line-height: 1.6;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  // Header
+  .dashboard-header {
+    background: white;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .logo {
+        font-size: 18px;
+        font-weight: 600;
+        color: $color-primary;
+      }
+
+      .breadcrumb {
+        font-size: 14px;
+        color: $color-text-secondary;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .user-avatar {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          background: $color-primary;
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+        }
+
+        .user-name {
+          font-size: 14px;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  // Main Content Area
+  .dashboard-content {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+
+    // Main Content
+    .dashboard-main {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+
+      // Page Header
+      .products-header {
+        margin-bottom: 24px;
+
+        .header-title {
+          font-size: 24px;
+          font-weight: 500;
+          color: $color-text;
+          margin: 0 0 8px 0;
+        }
+
+        .header-subtitle {
+          font-size: 14px;
+          color: $color-text-secondary;
+          margin: 0;
+        }
+      }
+
+      // Toolbar Section
+      .products-toolbar {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+
+        @include respond-to(md) {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .toolbar-left {
+          display: flex;
+          gap: 16px;
+          align-items: center;
+          flex-wrap: wrap;
+
+          .search-input {
+            width: 300px;
+
+            @include respond-to(md) {
+              width: 100%;
+            }
+          }
+
+          // Fix input height alignment
+          :deep(.el-input__wrapper),
+          :deep(.el-select__wrapper),
+          :deep(.el-input-group__append) {
+            height: 32px;
+            box-sizing: border-box;
+            padding: 0 12px;
+          }
+
+          :deep(.el-input__inner),
+          :deep(.el-select__selected-item),
+          :deep(.el-input-group__append .el-button) {
+            line-height: 32px;
+            height: 32px;
+            padding: 0;
+            margin: 0;
+          }
+
+          :deep(.el-input-group) {
+            display: flex;
+            align-items: center;
+            height: 32px;
+          }
+        }
+
+        .toolbar-right {
+          display: flex;
+          gap: 12px;
+          align-items: center;
+        }
+      }
+
+      // Products Table
+      .products-table {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        padding: 0;
+
+        .el-table {
+          .product-image-cell {
+            .product-image {
+              width: 60px;
+              height: 60px;
+              border-radius: 8px;
+              object-fit: cover;
+            }
+          }
+
+          .product-price-cell {
+            .price-text {
+              font-weight: 600;
+              color: $color-text;
+            }
+          }
+        }
+
+        // Empty State
+        .empty-state {
+          padding: 80px 20px;
+          text-align: center;
+
+          .empty-icon {
+            margin-bottom: 20px;
+            color: $color-text-muted;
+          }
+
+          .empty-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: $color-text;
+            margin-bottom: 12px;
+          }
+
+          .empty-desc {
+            font-size: 14px;
+            color: $color-text-secondary;
+            margin-bottom: 24px;
+          }
+        }
+
+        // Table Footer with Pagination
+        .table-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 20px;
+          border-top: 1px solid #f0f0f0;
+
+          .total-info {
+            font-size: 14px;
+            color: $color-text-secondary;
+
+            .total-count {
+              font-weight: 600;
+              color: $color-text;
+            }
+          }
+        }
+      }
+
+      // Product Form Modal
+      .product-form {
+        padding: 10px 0;
+
+        .image-preview {
+          margin-top: 12px;
+
+          .preview-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+          }
+        }
+      }
+    }
+  }
+
+  // Responsive Design
+  @include respond-to(md) {
+    .dashboard-content {
+      .dashboard-main {
+        padding: 16px;
+      }
+    }
+  }
+
+  @include respond-to(sm) {
+    .dashboard-header {
+      padding: 0 16px;
+      height: 56px;
+
+      .header-left {
+        .logo {
+          font-size: 16px;
+        }
+
+        .breadcrumb {
+          display: none;
+        }
+      }
+    }
+
+    .dashboard-content {
+      .dashboard-main {
+        padding: 16px;
+      }
+    }
+  }
+
+  @include respond-to(xs) {
+    .dashboard-content {
+      flex-direction: column;
+    }
+  }
+}

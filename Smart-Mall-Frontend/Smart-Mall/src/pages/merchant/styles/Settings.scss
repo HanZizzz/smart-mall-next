@@ -1,0 +1,229 @@
+@use 'sass:color';
+@use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
+
+// ============================================
+// Merchant Settings Styles - Minimalist & Modern Design
+// ============================================
+
+.merchant-settings {
+  min-height: 100vh;
+  background-color: $color-background;
+  font-family: $font-family-base;
+  color: $color-text;
+  line-height: 1.6;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  // Header
+  .dashboard-header {
+    background: white;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .logo {
+        font-size: 18px;
+        font-weight: 600;
+        color: $color-primary;
+      }
+
+      .breadcrumb {
+        font-size: 14px;
+        color: $color-text-secondary;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .user-avatar {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          background: $color-primary;
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+        }
+
+        .user-name {
+          font-size: 14px;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  // Main Content Area
+  .dashboard-content {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+
+    // Main Content
+    .dashboard-main {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+
+      // Section Title
+      .section-title {
+        font-size: 24px;
+        font-weight: 500;
+        color: $color-text;
+        margin-bottom: 24px;
+      }
+
+      // Settings Container
+      .settings-container {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      // Settings Card
+      .settings-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+        padding: 24px;
+        transition: all 0.3s ease;
+
+        &:hover {
+          box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+          margin-bottom: 20px;
+          padding-bottom: 16px;
+          border-bottom: 1px solid #f0f0f0;
+
+          .card-title {
+            font-size: 18px;
+            font-weight: 500;
+            color: $color-text;
+            margin: 0;
+          }
+        }
+
+        .notification-list {
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+
+          .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+
+            &:not(:last-child) {
+              border-bottom: 1px solid #f0f0f0;
+            }
+
+            .notification-info {
+              flex: 1;
+
+              .notification-title {
+                font-size: 15px;
+                font-weight: 500;
+                color: $color-text;
+                margin-bottom: 4px;
+              }
+
+              .notification-desc {
+                font-size: 13px;
+                color: $color-text-secondary;
+                margin: 0;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Responsive Design
+  @include respond-to(md) {
+    .dashboard-content {
+      .dashboard-main {
+        padding: 16px;
+
+        .settings-card {
+          padding: 20px;
+
+          .card-header {
+            .card-title {
+              font-size: 16px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @include respond-to(sm) {
+    .dashboard-header {
+      padding: 0 16px;
+      height: 56px;
+
+      .header-left {
+        .logo {
+          font-size: 16px;
+        }
+
+        .breadcrumb {
+          display: none;
+        }
+      }
+    }
+
+    .dashboard-content {
+      .dashboard-main {
+        .settings-card {
+          padding: 16px;
+
+          .notification-list {
+            .notification-item {
+              flex-direction: column;
+              align-items: flex-start;
+              gap: 12px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @include respond-to(xs) {
+    .dashboard-content {
+      flex-direction: column;
+
+      .dashboard-main {
+        padding: 16px;
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+# Compiled / Build artifacts
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+target/
+dist/
+dist-ssr/
+node_modules/
+
+# Logs & crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDE & local AI assistant configs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/extensions.json
+.claude/
+.cursor/
+.DS_Store
+
+# Local environment & secret configs
+.env
+.env.local
+.env.*.local
+deploy/docker/.env
+**/application-local.yml
+**/application-local.yaml
+**/application-prod.yml
+**/application-prod.yaml
+
+# JWT RSA key pairs (generate locally via openssl)
+**/private.pem
+**/public.pem
+*.key
+
+# Uploaded runtime files
+Smart-Mall-Backend/Smart-Mall/uploads/
+
+# Sensitive full database dumps & backups
+SQL/smart_mall.sql
+SQL/archive/
+**/*_full_dump.sql
+**/*.sql.gz
+**/*.sql.enc
+*-bak/
+*-bak-*/
+
+# Large media & presentation exports
+*.mp4
+build-f/

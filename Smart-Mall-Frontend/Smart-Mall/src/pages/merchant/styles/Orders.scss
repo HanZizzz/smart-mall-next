@@ -1,0 +1,472 @@
+@use 'sass:color';
+@use '@/styles/variables.scss' as *;
+@use '@/styles/mixins.scss' as *;
+
+// ============================================
+// Merchant Orders Page Styles - Minimalist & Modern Design
+// ============================================
+
+.merchant-orders {
+  min-height: 100vh;
+  background-color: $color-background;
+  font-family: $font-family-base;
+  color: $color-text;
+  line-height: 1.6;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  // Header
+  .dashboard-header {
+    background: white;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .logo {
+        font-size: 18px;
+        font-weight: 600;
+        color: $color-primary;
+      }
+
+      .breadcrumb {
+        font-size: 14px;
+        color: $color-text-secondary;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .user-avatar {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          background: $color-primary;
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+        }
+
+        .user-name {
+          font-size: 14px;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  // Main Content Area
+  .dashboard-content {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+
+    // Main Content
+    .dashboard-main {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+
+      // Page Header
+      .orders-header {
+        margin-bottom: 24px;
+
+        .header-title {
+          font-size: 24px;
+          font-weight: 500;
+          color: $color-text;
+          margin: 0 0 8px 0;
+        }
+
+        .header-subtitle {
+          font-size: 14px;
+          color: $color-text-secondary;
+          margin: 0;
+        }
+      }
+
+      // Toolbar Section
+      .orders-toolbar {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+
+        @include respond-to(md) {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .toolbar-left {
+          display: flex;
+          gap: 16px;
+          align-items: center;
+          flex-wrap: wrap;
+
+          .search-input {
+            width: 300px;
+
+            @include respond-to(md) {
+              width: 100%;
+            }
+          }
+
+          // Fix input height alignment
+          :deep(.el-input__wrapper),
+          :deep(.el-select__wrapper),
+          :deep(.el-input-group__append),
+          :deep(.el-date-editor) {
+            height: 32px;
+            box-sizing: border-box;
+            padding: 0 12px;
+          }
+
+          :deep(.el-input__inner),
+          :deep(.el-date-editor .el-input__wrapper) {
+            height: 32px;
+            padding: 0;
+          }
+
+          :deep(.el-button) {
+            height: 32px;
+            padding: 0 16px;
+          }
+        }
+
+        .toolbar-right {
+          display: flex;
+          gap: 12px;
+          align-items: center;
+        }
+      }
+
+      // Orders Table
+      .orders-table {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+        padding: 20px;
+        margin-bottom: 20px;
+
+        .el-table {
+          :deep(.el-table__header) th {
+            background-color: $color-background;
+            font-weight: 600;
+            color: $color-text;
+          }
+
+          .amount-text {
+            font-weight: 600;
+            color: $color-primary;
+          }
+
+          .status-badge {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+          }
+
+          .order-actions-cell {
+            :deep(.el-button) {
+              padding: 5px 12px;
+              height: 28px;
+              font-size: 12px;
+            }
+          }
+        }
+
+        .table-footer {
+          padding: 20px 0 0 0;
+          border-top: 1px solid rgba($color-border, 0.1);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 16px;
+
+          .total-info {
+            font-size: 14px;
+            color: $color-text-secondary;
+
+            .total-count {
+              font-weight: 600;
+              color: $color-primary;
+            }
+          }
+        }
+      }
+
+      // Empty State
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+
+        .empty-icon {
+          color: $color-text-muted;
+          margin-bottom: 20px;
+        }
+
+        .empty-title {
+          font-size: 18px;
+          color: $color-text;
+          margin-bottom: 8px;
+        }
+
+        .empty-desc {
+          font-size: 14px;
+          color: $color-text-secondary;
+          margin-bottom: 24px;
+        }
+      }
+
+      // Order Detail Modal
+      .order-detail-modal {
+        :deep(.el-dialog__header) {
+          border-bottom: 1px solid rgba($color-border, 0.1);
+          padding: 20px 24px;
+        }
+
+        :deep(.el-dialog__body) {
+          padding: 24px;
+        }
+
+        .order-detail {
+          padding: 0;
+        }
+
+        // Order Status Overview
+        .order-overview {
+          margin-bottom: 28px;
+
+          .order-status-card {
+            background: $color-background;
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+            .status-item {
+              flex: 1;
+              min-width: 180px;
+
+              .status-label {
+                font-size: 13px;
+                color: $color-text-secondary;
+                margin-bottom: 8px;
+                display: block;
+              }
+
+              .status-value {
+                font-size: 14px;
+                color: $color-text;
+                font-weight: 500;
+              }
+
+              .el-tag {
+                font-size: 13px;
+                padding: 4px 12px;
+              }
+            }
+          }
+        }
+
+        // Common Section Styles
+        .order-info-section,
+        .amount-section,
+        .shipping-section,
+        .products-section {
+          margin-bottom: 28px;
+        }
+
+        .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          margin-bottom: 16px;
+          color: $color-primary;
+          position: relative;
+          padding-left: 12px;
+
+          &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 16px;
+            background: $color-primary;
+            border-radius: 2px;
+          }
+        }
+
+        // Info Grid
+        .info-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+          gap: 16px;
+          background: $color-background;
+          border-radius: 8px;
+          padding: 20px;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+          .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+
+            .info-label {
+              font-size: 13px;
+              color: $color-text-secondary;
+            }
+
+            .info-value {
+              font-size: 14px;
+              color: $color-text;
+              font-weight: 500;
+            }
+          }
+        }
+
+        // Amount Info
+        .amount-card {
+          background: $color-background;
+          border-radius: 8px;
+          padding: 20px;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+          .amount-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+
+            &:last-child {
+              margin-bottom: 0;
+              padding-top: 14px;
+              border-top: 1px solid rgba($color-border, 0.1);
+            }
+
+            .amount-label {
+              font-size: 14px;
+              color: $color-text-secondary;
+            }
+
+            .amount-value {
+              font-size: 14px;
+              color: $color-text;
+              font-weight: 500;
+
+              &.discount {
+                color: #ff4d4f;
+              }
+
+              &.total {
+                font-size: 18px;
+                font-weight: 600;
+                color: $color-primary;
+              }
+            }
+          }
+        }
+
+        // Shipping Info
+        .shipping-card {
+          background: $color-background;
+          border-radius: 8px;
+          padding: 20px;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+          .info-row {
+            display: flex;
+            margin-bottom: 14px;
+            align-items: flex-start;
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+
+            .info-label {
+              width: 90px;
+              font-size: 14px;
+              color: $color-text-secondary;
+              flex-shrink: 0;
+            }
+
+            .info-value {
+              font-size: 14px;
+              color: $color-text;
+              font-weight: 500;
+              flex: 1;
+
+              &.address {
+                line-height: 1.5;
+              }
+            }
+          }
+        }
+
+        // Products Table
+        .products-table {
+          margin-top: 10px;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+          border-radius: 8px;
+          overflow: hidden;
+
+          :deep(.el-table__header) th {
+            background-color: $color-background !important;
+            font-weight: 600;
+            color: $color-text;
+          }
+
+          .product-name {
+            font-size: 14px;
+            color: $color-text;
+            font-weight: 500;
+          }
+
+          .subtotal {
+            font-weight: 600;
+            color: $color-primary;
+          }
+        }
+      }
+
+      // Ship Modal
+      .ship-modal {
+        :deep(.el-form) {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}

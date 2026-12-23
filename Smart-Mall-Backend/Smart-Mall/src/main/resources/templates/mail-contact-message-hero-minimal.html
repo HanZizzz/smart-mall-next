@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>联系留言通知 - 简约高级版</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #e5e7eb;
+            color: #111827;
+            font-family: "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+        }
+
+        .wrap {
+            width: 100%;
+            padding: 26px 0;
+        }
+
+        .hero {
+            width: 92%;
+            max-width: 900px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            background-image: linear-gradient(to top, rgba(2, 6, 23, 0.68) 8%, rgba(2, 6, 23, 0.08) 54%), url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 320px;
+            border: 1px solid #d1d5db;
+            box-shadow: 0 14px 40px rgba(17, 24, 39, 0.18);
+        }
+
+        .hero-content {
+            padding: 42px 40px;
+            color: #ffffff;
+        }
+
+        .hero-kicker {
+            margin: 0 0 14px;
+            font-size: 12px;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 44px;
+            line-height: 1.15;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.28);
+        }
+
+        .hero p {
+            margin: 12px 0 24px;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.65;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            border: 3px solid rgba(255, 255, 255, 0.92);
+            border-radius: 14px;
+            padding: 10px 34px;
+            font-size: 34px;
+            color: #ffffff;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            background: rgba(0, 0, 0, 0.18);
+        }
+
+        .panel {
+            width: 92%;
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #dfe3ea;
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(17, 24, 39, 0.08);
+            overflow: hidden;
+        }
+
+        .content {
+            padding: 24px 28px 18px;
+        }
+
+        .meta {
+            background: #fafafa;
+            border: 1px solid #eceef1;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .row {
+            margin-bottom: 10px;
+            line-height: 1.65;
+        }
+
+        .row:last-child {
+            margin-bottom: 0;
+        }
+
+        .label {
+            display: inline-block;
+            width: 72px;
+            color: #6b7280;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        .value {
+            display: inline-block;
+            width: calc(100% - 78px);
+            color: #111827;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        .message-title {
+            margin: 20px 0 10px;
+            font-size: 13px;
+            color: #6b7280;
+            letter-spacing: 0.6px;
+        }
+
+        .message-box {
+            margin-top: 0;
+            padding: 16px;
+            background: #fbfbfc;
+            border: 1px solid #e6e8ec;
+            border-radius: 10px;
+            color: #111827;
+            font-size: 14px;
+            line-height: 1.85;
+            white-space: pre-wrap;
+        }
+
+        .footer {
+            padding: 14px 28px 18px;
+            background: #fafafa;
+            border-top: 1px solid #eceef1;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="hero">
+        <div class="hero-content">
+            <p class="hero-kicker">New Message Received</p>
+            <h1>Contact Message</h1>
+            <p>来自站点联系表单的新留言，以下为详细信息。</p>
+            <span class="hero-btn">查看留言</span>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="content">
+            <div class="meta">
+                <div class="row"><span class="label">姓名</span><span class="value" th:text="${senderName}">-</span></div>
+                <div class="row"><span class="label">邮箱</span><span class="value" th:text="${senderEmail}">-</span></div>
+                <div class="row"><span class="label">主题</span><span class="value" th:text="${subject}">-</span></div>
+                <div class="row"><span class="label">IP</span><span class="value" th:text="${ip}">-</span></div>
+            </div>
+
+            <div class="message-title">留言内容</div>
+            <div class="message-box" th:text="${message}">留言内容</div>
+        </div>
+        <div class="footer">
+            <span th:text="${organisation_name}">智慧商城平台</span>
+            <span> · </span>
+            <span th:text="${now_year}">2026</span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

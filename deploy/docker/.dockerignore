@@ -1,0 +1,12 @@
+Smart-Mall-Backend/Smart-Mall/target/
+Smart-Mall-Backend/Smart-Mall/.idea/
+Smart-Mall-Frontend/Smart-Mall/node_modules/
+Smart-Mall-Frontend/Smart-Mall/dist/
+.git/
+**/.git
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/uploads/
+*.log

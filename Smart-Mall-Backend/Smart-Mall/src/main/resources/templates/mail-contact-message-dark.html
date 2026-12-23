@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>联系留言通知 - 深色高级版</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0c10;
+            color: #e5e7eb;
+            font-family: "PingFang SC", "Segoe UI", "Microsoft YaHei", sans-serif;
+        }
+
+        .wrap {
+            width: 100%;
+            padding: 28px 0;
+            background: radial-gradient(1100px 380px at 50% -140px, #1f2937 0%, #0a0c10 62%);
+        }
+
+        .card {
+            width: 92%;
+            max-width: 700px;
+            margin: 0 auto;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #2f3744;
+            background: #10141b;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .top-line {
+            height: 2px;
+            background: linear-gradient(90deg, #6b7280 0%, #9ca3af 55%, #d1d5db 100%);
+        }
+
+        .header {
+            padding: 24px 30px 16px;
+            border-bottom: 1px solid #2b3340;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            font-size: 12px;
+            letter-spacing: 1.8px;
+            color: #9ca3af;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 500;
+            color: #f3f4f6;
+        }
+
+        .content {
+            padding: 22px 30px 20px;
+        }
+
+        .meta {
+            background: #0e131b;
+            border: 1px solid #2f3744;
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .row {
+            margin-bottom: 10px;
+            line-height: 1.65;
+        }
+
+        .row:last-child {
+            margin-bottom: 0;
+        }
+
+        .label {
+            display: inline-block;
+            width: 72px;
+            color: #9ca3af;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        .value {
+            display: inline-block;
+            width: calc(100% - 78px);
+            color: #e5e7eb;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        .message-title {
+            margin: 20px 0 10px;
+            font-size: 13px;
+            letter-spacing: 0.6px;
+            color: #9ca3af;
+        }
+
+        .message-box {
+            margin-top: 0;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #2f3744;
+            background: #0d1118;
+            color: #f3f4f6;
+            font-size: 14px;
+            line-height: 1.85;
+            white-space: pre-wrap;
+        }
+
+        .footer {
+            padding: 16px 30px 20px;
+            background: #0d1118;
+            border-top: 1px solid #2b3340;
+            color: #9ca3af;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="card">
+        <div class="top-line"></div>
+        <div class="header">
+            <p class="eyebrow">Contact Message</p>
+            <h1>网站联系留言通知</h1>
+        </div>
+        <div class="content">
+            <div class="meta">
+                <div class="row"><span class="label">姓名</span><span class="value" th:text="${senderName}">-</span></div>
+                <div class="row"><span class="label">邮箱</span><span class="value" th:text="${senderEmail}">-</span></div>
+                <div class="row"><span class="label">主题</span><span class="value" th:text="${subject}">-</span></div>
+                <div class="row"><span class="label">IP</span><span class="value" th:text="${ip}">-</span></div>
+            </div>
+
+            <div class="message-title">留言内容</div>
+            <div class="message-box" th:text="${message}">留言内容</div>
+        </div>
+        <div class="footer">
+            <span th:text="${organisation_name}">智慧商城平台</span>
+            <span> · </span>
+            <span th:text="${now_year}">2026</span>
+        </div>
+    </div>
+</div>
+</body>
+</html>
